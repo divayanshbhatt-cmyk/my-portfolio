@@ -1,0 +1,13 @@
+node_modules/
+.env
+.DS_Store
+*.log
+.vscode/
+dist/
+build/
+public/uploads/*.jpg
+public/uploads/*.jpeg
+public/uploads/*.png
+public/uploads/*.gif
+!public/uploads/.gitkeep
+
