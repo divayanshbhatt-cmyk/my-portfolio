@@ -173,7 +173,7 @@ divyansh-bhatt-portfolio/
 - Modify CSS variables in `public/css/style.css`:
   ```css
   :root {
-      --primary-color: #6366f1;
+      --primary-color: #05063cff;
       --secondary-color: #8b5cf6;
       /* ... */
   }

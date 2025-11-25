@@ -48,7 +48,7 @@ const upload = multer({
   }
 });
 
-// MongoDB Atlas Connection
+// MongoDB Atlas Connection (with graceful fallback)
 const uri = process.env.MONGODB_URI || "mongodb+srv://divyanshbhatt7458_db_user:d5dBGIBXgW9yuxZf@cluster0.avqafel.mongodb.net/?appName=Cluster0";
 
 mongoose.connect(uri, {
@@ -56,7 +56,10 @@ mongoose.connect(uri, {
   useUnifiedTopology: true,
 })
 .then(() => console.log('Connected to MongoDB Atlas successfully!'))
-.catch(err => console.error('MongoDB connection error:', err));
+.catch(err => {
+  console.warn('MongoDB connection error:', err.message);
+  console.log('Running in offline mode - contact form will not save data to database.');
+});
 
 // Contact Schema
 const contactSchema = new mongoose.Schema({
